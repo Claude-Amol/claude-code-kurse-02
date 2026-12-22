@@ -1,32 +1,41 @@
-import sys,re
-# TODO aufraeumen
-L=["Python","Java","JavaScript","TypeScript","SQL","Git","Linux","Bash","Docker","Kubernetes","Terraform","CI/CD","AWS","Azure","pandas","Power BI","Tableau","Scrum","FastAPI","PostgreSQL","MySQL"]
-def f(t):
-    r=[]
-    for x in L:
-        if re.search(r"(?<![\w])"+re.escape(x)+r"(?![\w])",t,re.IGNORECASE):
-            r.append(x)
-    return r
+"""Vergleicht eine Stellenanzeige mit einem Profil.
+
+Aufruf: python analyzer.py ANZEIGE [--profil PROFIL]
+"""
+
+import sys
+
+from extraktion import finde_skills
+from matching import vergleiche
+
+STANDARD_PROFIL = "profil.md"
+
+
+def lies_datei(pfad):
+    with open(pfad, encoding="utf-8") as datei:
+        return datei.read()
+
+
+def formatiere(skills):
+    return ", ".join(sorted(skills)) if skills else "-"
+
+
 def main():
-    a=sys.argv[1]
-    p="profil.md"
-    if len(sys.argv)>3 and sys.argv[2]=="--profil": p=sys.argv[3]
-    t=open(a,encoding="utf-8").read()
-    t2=open(p,encoding="utf-8").read()
-    g=f(t)
-    v=[]
-    for x in L:
-        if re.search(r"(?<![\w])"+re.escape(x)+r"(?![\w])",t2,re.IGNORECASE):
-            v.append(x)
-    e=[]
-    fe=[]
-    for x in g:
-        if x in v: e.append(x)
-        else: fe.append(x)
-    if len(g)>0: pz=round(100*len(e)/len(g))
-    else: pz=0
-    print("Stelle:   "+t.splitlines()[0])
-    print("Passung:  "+str(pz)+" %")
-    print("Erfüllt:  "+(", ".join(sorted(e)) if e else "-"))
-    print("Fehlt:    "+(", ".join(sorted(fe)) if fe else "-"))
-main()
+    anzeige_pfad = sys.argv[1]
+    profil_pfad = STANDARD_PROFIL
+    if len(sys.argv) > 3 and sys.argv[2] == "--profil":
+        profil_pfad = sys.argv[3]
+
+    anzeige = lies_datei(anzeige_pfad)
+    profil = lies_datei(profil_pfad)
+
+    erfuellt, fehlend, prozent = vergleiche(finde_skills(anzeige), finde_skills(profil))
+
+    print(f"Stelle:   {anzeige.splitlines()[0]}")
+    print(f"Passung:  {prozent} %")
+    print(f"Erfüllt:  {formatiere(erfuellt)}")
+    print(f"Fehlt:    {formatiere(fehlend)}")
+
+
+if __name__ == "__main__":
+    main()
