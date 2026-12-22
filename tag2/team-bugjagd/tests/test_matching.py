@@ -40,3 +40,7 @@ def test_fehlende_ignoriert_gross_und_kleinschreibung():
 def test_normalisiere_ignoriert_gross_und_kleinschreibung():
     """Die erste Schreibweise gewinnt."""
     assert normalisiere([" Python ", "python", "Git"]) == ["Python", "Git"]
+
+
+def test_fehlende_sortiert_ohne_gross_und_kleinschreibung():
+    assert fehlende(["SQL", "docker"], []) == ["docker", "SQL"]
