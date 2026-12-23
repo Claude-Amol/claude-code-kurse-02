@@ -1,10 +1,15 @@
-"""Vergleicht geforderte mit vorhandenen Skills."""
+"""Vergleicht Anforderungen einer Stelle mit einem Profil."""
 
 
-def vergleiche(gefordert, vorhanden):
-    """Gibt erfüllte Skills, fehlende Skills und die Passung in Prozent zurück."""
-    erfuellt = [skill for skill in gefordert if skill in vorhanden]
-    fehlend = [skill for skill in gefordert if skill not in vorhanden]
-    # round() rundet bei genau ,5 zur geraden Zahl: 62,5 wird 62.
-    prozent = round(100 * len(erfuellt) / len(gefordert)) if gefordert else 0
-    return erfuellt, fehlend, prozent
+def vergleiche(anforderungen, profil):
+    """Teilt die Anforderungen in erfüllt und fehlt."""
+    erfuellt = anforderungen & profil
+    fehlt = anforderungen - profil
+    return erfuellt, fehlt
+
+
+def passung(erfuellt, anforderungen):
+    """Passung in Prozent, gerundet. None, wenn es keine Anforderungen gibt."""
+    if not anforderungen:
+        return None
+    return round(100 * len(erfuellt) / len(anforderungen))

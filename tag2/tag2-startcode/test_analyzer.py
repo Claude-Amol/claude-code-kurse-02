@@ -16,33 +16,38 @@ PROJEKT = Path(__file__).resolve().parent
 ERWARTETE_AUSGABEN = {
     "01_python_entwickler_leipzig.txt": """\
 Stelle:   Python-Entwickler (m/w/d), Leipzig oder remote
-Passung:  62 %
-Erfüllt:  Docker, Git, Linux, Python, SQL
-Fehlt:    CI/CD, FastAPI, PostgreSQL
+Passung:  67 %
+Erfüllt:  Git, Linux, Python, SQL
+Fehlt:    FastAPI, PostgreSQL
+Kann:     erfüllt: Docker; fehlt: CI/CD
 """,
     "02_devops_muenchen.txt": """\
 Stelle:   DevOps Engineer (m/w/d), München
-Passung:  38 %
+Passung:  43 %
 Erfüllt:  Docker, Linux, Python
-Fehlt:    AWS, Bash, CI/CD, Kubernetes, Terraform
+Fehlt:    Bash, CI/CD, Kubernetes, Terraform
+Kann:     erfüllt: -; fehlt: AWS
 """,
     "03_data_analyst_hamburg.txt": """\
 Stelle:   Data Analyst (m/w/d), Hamburg
 Passung:  40 %
 Erfüllt:  Python, SQL
 Fehlt:    Power BI, Tableau, pandas
+Kann:     -
 """,
     "04_fachinformatiker_koeln.txt": """\
 Stelle:   Fachinformatiker Anwendungsentwicklung (m/w/d), Köln
 Passung:  50 %
 Erfüllt:  Git, SQL, Scrum
 Fehlt:    Java, JavaScript, MySQL
+Kann:     -
 """,
     "05_ki_entwickler_berlin.txt": """\
 Stelle:   KI-Entwickler (m/w/d) mit Schwerpunkt LLM-Anwendungen, Berlin oder remote
-Passung:  43 %
+Passung:  75 %
 Erfüllt:  Docker, Git, Python
-Fehlt:    AWS, Azure, CI/CD, TypeScript
+Fehlt:    CI/CD
+Kann:     erfüllt: -; fehlt: AWS, Azure, TypeScript
 """,
 }
 
