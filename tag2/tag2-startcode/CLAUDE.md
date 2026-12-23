@@ -30,6 +30,7 @@ python -m pytest -k devops            # tests for a single ad
 
 ## Rules
 
+- Always answer the user in English, even though the code and files in this project are in German.
 - After every code change, run the tests with `python -m pytest`.
 - Refactoring must not change the output.
 - `profil.md` contains personal data and is never committed.
